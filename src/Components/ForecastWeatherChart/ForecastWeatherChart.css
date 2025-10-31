@@ -1,0 +1,32 @@
+/* ===== ForecastWeatherChart.css ===== */
+.forecast {
+  border-radius: 15px;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.forecast .header {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #ccc !important;
+  font-size: clamp(10px, 1.5vw, 12px) !important;
+}
+
+/* Mobile Specific */
+@media (max-width: 767px) {
+  .forecast {
+    border-radius: 12px;
+  }
+}

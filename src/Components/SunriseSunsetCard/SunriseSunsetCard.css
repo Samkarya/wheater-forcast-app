@@ -1,0 +1,87 @@
+/* ===== SunriseSunsetCard.css ===== */
+.SunriseSunsetCard {
+    padding: clamp(12px, 2vw, 16px) clamp(6px, 1vw, 8px);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    text-align: left;
+    font-size: clamp(12px, 2vw, 14px);
+    gap: clamp(12px, 2vw, 16px);
+    transition: all 0.3s ease;
+}
+
+.SunriseSunsetCard .header {
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(16px, 2.5vw, 18px);
+    margin-bottom: 4px;
+}
+
+.SunriseSunsetCard .container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    align-items: center;
+}
+
+.SunriseSunsetCard .sunrise-section,
+.SunriseSunsetCard .sunset-section {
+    display: flex;
+    align-items: center;
+    transform: scale(clamp(1, 1.2, 1.4));
+    gap: clamp(8px, 1.5vw, 12px);
+    transition: all 0.3s ease;
+}
+
+.SunriseSunsetCard .sunrise-section:hover,
+.SunriseSunsetCard .sunset-section:hover {
+    transform: scale(clamp(1.05, 1.25, 1.45));
+}
+
+.SunriseSunsetCard .icon img {
+    width: clamp(28px, 5vw, 34px);
+    height: clamp(28px, 5vw, 34px);
+    object-fit: contain;
+}
+
+.SunriseSunsetCard .title {
+    font-size: clamp(18px, 3vw, 23px);
+    opacity: 0.8;
+}
+
+.SunriseSunsetCard .sunrise-time,
+.SunriseSunsetCard .sunset-time {
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 500;
+}
+
+/* Mobile Specific */
+@media (max-width: 767px) {
+  .SunriseSunsetCard {
+    border-radius: 12px;
+  }
+
+  .SunriseSunsetCard .container {
+    gap: 1rem;
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+
+  .SunriseSunsetCard .sunrise-section,
+  .SunriseSunsetCard .sunset-section {
+    transform: scale(1);
+  }
+
+  .SunriseSunsetCard .sunrise-section:hover,
+  .SunriseSunsetCard .sunset-section:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+ .SunriseSunsetCard .container {
+    gap: 0.75rem;
+  }
+}

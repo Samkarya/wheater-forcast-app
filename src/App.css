@@ -1,0 +1,237 @@
+body {
+    background: black;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glassify {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.glassify:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.weather-app-container {
+    border-radius: 20px;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: rgba(252, 252, 252, 0.377);
+    border: 1.5px solid rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0.384);
+    margin: 1rem;
+}
+
+.weather-app-content {
+    background: rgba(0, 0, 0, 0.767);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.671);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.178);
+    border-radius: 20px;
+    padding: clamp(1rem, 2vw, 2rem);
+    gap: 1rem;
+    display: grid;
+    grid-template-areas: 
+        'clc dcr'
+        'adi adi'
+        'wsc wsc';
+    grid-template-columns: minmax(300px, 515px) 1fr;
+}
+
+.current-location-card {
+    grid-area: clc;
+}
+
+.additonal-info {
+    display: grid;
+    gap: 1rem;
+    grid-template-areas:    
+        'fc ssc'
+        'aqi rcc';
+    grid-area: adi;
+}
+
+.daily-card-row {
+    grid-area: dcr;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.forecast {
+    grid-area: fc;
+}
+
+.aqi {
+    grid-area: aqi;
+}
+
+.SunriseSunsetCard {
+    grid-area: ssc;
+}
+
+.weatherStats-container {
+    grid-area: wsc;
+}
+
+.rain-chance-card {
+    grid-area: rcc;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.loader {
+  border: 8px solid rgba(255, 255, 255, 0.2);
+  border-top: 8px solid #f17241;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tablet View (768px - 1024px) */
+@media (max-width: 1024px) {
+    .weather-app-content {
+        grid-template-areas: 
+        'clc wsc'
+        'dcr dcr'
+        'adi adi'; 
+    grid-template-columns: minmax(300px, 2fr) 1fr;
+        gap: 1.5rem;
+    }
+
+    .additonal-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .daily-card-row {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 0.5rem;
+        scrollbar-width: auto;
+        scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+    }
+
+    .daily-card-row::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .daily-card-row::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .daily-card-row::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 4px;
+    }
+}
+
+/* Mobile View (max-width: 768px) */
+@media (max-width: 767px) {
+    body {
+        align-items: flex-start;
+        padding: 0;
+    }
+
+    .weather-app-content {
+        gap: 1.5rem;
+        margin: 0.5rem;
+        padding: 0.75rem;
+        border-radius: 16px;
+    }
+
+    .additonal-info {
+        grid-template-areas:
+            'fc'
+            'ssc'
+            'aqi'
+            'rcc';
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .daily-card-row {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .glassify:hover {
+        transform: none;
+    }
+}
+
+/* Small Mobile View (max-width: 480px) */
+@media (max-width: 480px),(max-width: 615px) {
+    .weather-app-container {
+        margin: 0.25rem;
+        padding: 0.5rem;
+    }
+    .weather-app-content {
+        grid-template-areas: 
+        'clc'
+        'wsc'
+        'dcr'
+        'adi';
+    grid-template-columns: minmax(300px, auto) 1fr; 
+    grid-template-columns:1fr;
+        gap: 1.5rem;
+    }
+
+    .weather-app-content {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .additonal-info {
+        gap: 0.5rem;
+    }
+
+    .daily-card-row {
+        gap: 0.5rem;
+    }
+}
+
+/* Smooth scrolling for all browsers */
+* {
+    scroll-behavior: smooth;
+}
+
+/* Prevent horizontal overflow */
+body, html {
+    overflow-x: hidden;
+}
+
+.weather-app-container,
+.weather-app-content {
+    max-width: 100%;
+    box-sizing: border-box;
+}

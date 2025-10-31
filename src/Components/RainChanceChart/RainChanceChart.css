@@ -1,0 +1,82 @@
+/* ===== RainChanceChart.css ===== */
+.rain-chance-card {
+  padding: clamp(16px, 2.5vw, 20px);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.rain-chance-card .header {
+  font-size: clamp(16px, 2.5vw, 18px);
+  font-weight: 500;
+  margin-bottom: clamp(12px, 2vw, 16px);
+}
+
+.rain-chance-card .bars {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5vw, 12px);
+}
+
+.rain-chance-card .bar-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 12px);
+  transition: all 0.3s ease;
+}
+
+.rain-chance-card .bar-row:hover {
+  transform: translateX(5px);
+}
+
+.rain-chance-card .day {
+  width: clamp(60px, 12vw, 80px);
+  font-size: clamp(12px, 2vw, 14px);
+  flex-shrink: 0;
+}
+
+.rain-chance-card .bar-container {
+  flex-grow: 1;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.15);
+  position: relative;
+  border: 1px solid #f17241;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.rain-chance-card .bar-fill {
+  height: 100%;
+  background-color: #f17241;
+  transition: width 0.5s ease;
+  border-radius: 5px;
+}
+
+.rain-chance-card .labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(10px, 1.5vw, 12px);
+  margin-top: clamp(10px, 1.5vw, 12px);
+  opacity: 0.8;
+  padding: 0 clamp(60px, 12vw, 80px) 0 0;
+}
+
+/* Mobile Specific */
+@media (max-width: 767px) {
+  .rain-chance-card {
+    border-radius: 16px;
+    padding: 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .rain-chance-card {
+    padding: 12px;
+  }
+
+  .rain-chance-card .bars {
+    gap: 8px;
+  }
+}

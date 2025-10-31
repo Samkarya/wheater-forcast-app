@@ -1,0 +1,46 @@
+/* ===== LocationInfoCard.css ===== */
+.location-card {
+    border-radius: 20px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    font-size: clamp(12px, 2vw, 14px);
+    transition: 0.3s ease;
+    background: rgba(252, 252, 252, 0.377) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.486) !important;
+    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0.493) !important;
+}
+
+.location-card:hover {
+    transform: scale(1.05);
+}
+
+.location-card .location {
+    font-weight: 500;
+    font-size: clamp(13px, 2vw, 15px);
+}
+
+.location-card .temp {
+    opacity: 0.7;
+    font-size: clamp(12px, 2vw, 14px);
+}
+/* Mobile Specific */
+@media (max-width: 767px) {
+  .location-card {
+    max-width: none;
+    flex: 1;
+    min-width: 80px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .location-card {
+    height: 50px;
+    border-radius: 16px;
+  }
+}

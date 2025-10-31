@@ -1,0 +1,137 @@
+.weatherStats-container {
+    display: grid;
+    height: fit-content;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.statsBox {
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(0.5rem, 1.5vw, 1rem);
+    border-radius: 20px;
+    color: #ffffff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 80px;
+    justify-content: center;
+}
+
+.statsBox:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.statsBox:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.stats-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 12px);
+    margin: auto 0px 12px 0px;
+    justify-content: center;
+}
+
+.stats-icon {
+    font-size: clamp(20px, 3vw, 24px);
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+}
+
+.statsBox:hover .stats-icon {
+    transform: rotate(10deg);
+}
+
+.stats-icon img {
+    width: clamp(20px, 3vw, 24px);
+    height: clamp(20px, 3vw, 24px);
+    opacity: 0.9;
+}
+
+.stats-title {
+    font-size: clamp(13px, 2vw, 16px);
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.stats-data {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet View */
+@media (max-width: 1024px) {
+    .weatherStats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+/* Mobile View */
+@media (max-width: 767px) {
+    .weatherStats-container {
+        gap: 0.5rem;
+    }
+
+    .statsBox {
+        border-radius: 16px;
+        min-height: 70px;
+        padding: 0.75rem 0.5rem;
+    }
+
+    .stats-header {
+        margin-bottom: 8px;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .stats-title {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.2;
+    }
+}
+
+/* Small Mobile View */
+@media (max-width: 480px) {
+    .weatherStats-container {
+        gap: 0.5rem;
+    }
+
+    .statsBox {
+        border-radius: 12px;
+        padding: 0.5rem;
+        min-height: 60px;
+    }
+
+    .stats-header {
+        gap: 2px;
+    }
+    .stats-title {
+        font-size: 14px;
+    }
+
+    .stats-data {
+        font-size: 1.3rem;
+    }
+}
